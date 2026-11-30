@@ -1,0 +1,6 @@
+# netlify.toml — configuración mínima para un sitio estático puro (sin build).
+# Las cabeceras de seguridad y caché viven en el archivo _headers (se aplican también
+# al arrastrar y soltar la carpeta). No las dupliques aquí.
+[build]
+  publish = "."
+  # Sin comando de compilación: se publica tal cual.

@@ -1,0 +1,9 @@
+# _redirects — redirecciones de Netlify (una por línea: origen destino código)
+# Ejemplos (descomenta y ajusta si hace falta):
+# /contacto   /#contacto   301
+# /index.html /            301
+
+# security.txt (RFC 9116) debe responder en /.well-known/security.txt. Netlify puede descartar al desplegar
+# las carpetas que empiezan por punto, así que el archivo vive en well-known/ (sin punto) y se sirve con esta regla.
+# Después de publicar, abre TU-URL/.well-known/security.txt y comprueba que se ve el texto.
+/.well-known/*  /well-known/:splat  200!

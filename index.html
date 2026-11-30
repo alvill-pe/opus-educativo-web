@@ -1,904 +1,445 @@
-<!DOCTYPE html>
-<html lang="es">
+<!doctype html>
+<html lang="es-PE">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OPUS EDUCATIVO - Tutoría Personalizada de Calidad para Niños</title>
-    <meta name="description" content="Academia de tutoría especializada en comprensión lectora y matemáticas para niños de inicial y primaria en Sullana, Piura.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="icon" type="image/png" href="logo-compact.png">
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --primary-coral: #FF5A5A;
-            --primary-orange: #FF8B3D;
-            --primary-yellow: #FFD93D;
-            --primary-blue: #0066CC;
-            --primary-turquoise: #00BCD4;
-            --dark-blue: #003D82;
-            --light-bg: #f8f9fa;
-            --text-dark: #333;
-            --text-light: #666;
-            --white: #ffffff;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: 'Fredoka', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            color: var(--text-dark);
-            background: var(--white);
-            overflow-x: hidden;
-        }
-
-        /* NAVEGACIÓN */
-        nav {
-            position: sticky;
-            top: 0;
-            background: var(--white);
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
-            z-index: 1000;
-            padding: 0 20px;
-        }
-
-        nav .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 15px 0;
-        }
-
-        nav .logo {
-            display: flex;
-            align-items: center;
-            text-decoration: none;
-        }
-
-        nav .logo img {
-            height: 44px;
-            width: auto;
-            display: block;
-        }
-
-        nav ul {
-            list-style: none;
-            display: flex;
-            gap: 30px;
-            align-items: center;
-        }
-
-        nav a {
-            text-decoration: none;
-            color: var(--text-dark);
-            font-weight: 500;
-            font-size: 14px;
-            transition: color 0.3s;
-        }
-
-        nav a:hover {
-            color: var(--primary-turquoise);
-        }
-
-        .cta-button {
-            background: linear-gradient(135deg, var(--primary-turquoise), var(--primary-blue));
-            color: var(--white) !important;
-            padding: 10px 20px !important;
-            border-radius: 25px;
-            font-weight: 600 !important;
-        }
-
-        .cta-button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(0, 102, 204, 0.3);
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        /* HERO SECTION */
-        .hero {
-            background: linear-gradient(135deg, rgba(255, 90, 90, 0.1), rgba(255, 217, 61, 0.1));
-            padding: 80px 20px;
-            text-align: center;
-            min-height: 600px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .hero .container {
-            position: relative;
-        }
-
-        .hero h1 {
-            font-size: 52px;
-            font-weight: 700;
-            margin-bottom: 20px;
-            color: var(--dark-blue);
-            line-height: 1.2;
-        }
-
-        .hero .tagline {
-            font-size: 24px;
-            color: var(--primary-turquoise);
-            font-weight: 600;
-            margin-bottom: 30px;
-        }
-
-        .hero p {
-            font-size: 18px;
-            color: var(--text-light);
-            max-width: 600px;
-            margin: 0 auto 40px;
-            line-height: 1.8;
-        }
-
-        .hero-buttons {
-            display: flex;
-            gap: 20px;
-            justify-content: center;
-            flex-wrap: wrap;
-            margin-bottom: 60px;
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, var(--primary-coral), var(--primary-orange));
-            color: var(--white);
-            padding: 15px 40px;
-            border: none;
-            border-radius: 30px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s;
-            text-decoration: none;
-            display: inline-block;
-            box-shadow: 0 5px 15px rgba(255, 90, 90, 0.3);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(255, 90, 90, 0.4);
-        }
-
-        .btn-secondary {
-            background: var(--white);
-            color: var(--primary-blue);
-            padding: 15px 40px;
-            border: 2px solid var(--primary-blue);
-            border-radius: 30px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s;
-            text-decoration: none;
-            display: inline-block;
-        }
-
-        .btn-secondary:hover {
-            background: var(--primary-blue);
-            color: var(--white);
-        }
-
-        .hero-logo-area {
-            margin: 10px 0 20px;
-            animation: float 3s ease-in-out infinite;
-        }
-
-        .hero-logo-area img {
-            height: 160px;
-            width: auto;
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-20px); }
-        }
-
-        /* SECCIÓN SOBRE MÍ */
-        .about {
-            padding: 100px 20px;
-            background: var(--light-bg);
-        }
-
-        .about .container {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 60px;
-            align-items: center;
-        }
-
-        .about-content h2 {
-            font-size: 42px;
-            font-weight: 700;
-            margin-bottom: 20px;
-            color: var(--dark-blue);
-        }
-
-        .about-content .highlight {
-            color: var(--primary-coral);
-            font-weight: 600;
-        }
-
-        .about-content p {
-            font-size: 16px;
-            color: var(--text-light);
-            margin-bottom: 20px;
-            line-height: 1.8;
-        }
-
-        .credentials {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-            margin-top: 30px;
-        }
-
-        .credential-item {
-            background: var(--white);
-            padding: 20px;
-            border-left: 4px solid var(--primary-turquoise);
-            border-radius: 8px;
-        }
-
-        .credential-item strong {
-            color: var(--primary-blue);
-            display: block;
-            margin-bottom: 5px;
-        }
-
-        .about-image {
-            background: linear-gradient(135deg, var(--primary-coral), var(--primary-orange), var(--primary-yellow));
-            border-radius: 20px;
-            height: 480px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 10px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
-        }
-
-        .about-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center 10%;
-            border-radius: 14px;
-            border: 4px solid var(--white);
-        }
-
-        /* SECCIÓN SERVICIOS */
-        .services {
-            padding: 100px 20px;
-            background: var(--white);
-        }
-
-        .section-header {
-            text-align: center;
-            margin-bottom: 60px;
-        }
-
-        .section-header h2 {
-            font-size: 42px;
-            font-weight: 700;
-            color: var(--dark-blue);
-            margin-bottom: 15px;
-        }
-
-        .section-header p {
-            font-size: 18px;
-            color: var(--text-light);
-            max-width: 500px;
-            margin: 0 auto;
-        }
-
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 30px;
-        }
-
-        .service-card {
-            background: var(--light-bg);
-            padding: 40px;
-            border-radius: 12px;
-            text-align: center;
-            transition: all 0.3s;
-            border-top: 4px solid var(--primary-coral);
-        }
-
-        .service-card:nth-child(2) {
-            border-top-color: var(--primary-orange);
-        }
-
-        .service-card:nth-child(3) {
-            border-top-color: var(--primary-yellow);
-        }
-
-        .service-card:nth-child(4) {
-            border-top-color: var(--primary-turquoise);
-        }
-
-        .service-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
-        }
-
-        .service-icon {
-            font-size: 50px;
-            margin-bottom: 20px;
-        }
-
-        .service-card h3 {
-            font-size: 22px;
-            font-weight: 700;
-            margin-bottom: 15px;
-            color: var(--dark-blue);
-        }
-
-        .service-card p {
-            color: var(--text-light);
-            line-height: 1.6;
-            font-size: 15px;
-        }
-
-        /* ESTADÍSTICAS */
-        .stats {
-            background: linear-gradient(135deg, var(--primary-coral), var(--primary-orange));
-            color: var(--white);
-            padding: 60px 20px;
-        }
-
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 40px;
-            text-align: center;
-        }
-
-        .stat {
-            font-size: 48px;
-            font-weight: 700;
-            line-height: 1.2;
-        }
-
-        .stat-label {
-            font-size: 16px;
-            margin-top: 10px;
-            opacity: 0.95;
-        }
-
-        /* TESTIMONIOS */
-        .testimonials {
-            padding: 100px 20px;
-            background: var(--light-bg);
-        }
-
-        .testimonials-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-            margin-top: 50px;
-        }
-
-        .testimonial-card {
-            background: var(--white);
-            padding: 40px;
-            border-radius: 12px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
-            border-left: 4px solid var(--primary-turquoise);
-        }
-
-        .testimonial-text {
-            color: var(--text-light);
-            margin-bottom: 20px;
-            font-style: italic;
-            line-height: 1.8;
-        }
-
-        .testimonial-author {
-            font-weight: 600;
-            color: var(--dark-blue);
-        }
-
-        .stars {
-            color: var(--primary-yellow);
-            margin-bottom: 15px;
-            font-size: 14px;
-        }
-
-        /* SECCIÓN CONTACTO */
-        .contact {
-            padding: 100px 20px;
-            background: var(--white);
-        }
-
-        .contact .container {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 60px;
-            align-items: center;
-        }
-
-        .contact-content h2 {
-            font-size: 42px;
-            font-weight: 700;
-            margin-bottom: 20px;
-            color: var(--dark-blue);
-        }
-
-        .contact-content p {
-            font-size: 16px;
-            color: var(--text-light);
-            margin-bottom: 30px;
-            line-height: 1.8;
-        }
-
-        .contact-methods {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-            margin-top: 40px;
-        }
-
-        .contact-method {
-            display: flex;
-            gap: 20px;
-            align-items: flex-start;
-            padding: 20px;
-            background: var(--light-bg);
-            border-radius: 10px;
-            border-left: 4px solid var(--primary-turquoise);
-        }
-
-        .contact-method-icon {
-            font-size: 28px;
-            flex-shrink: 0;
-        }
-
-        .contact-method strong {
-            display: block;
-            color: var(--dark-blue);
-            margin-bottom: 5px;
-        }
-
-        .contact-method a {
-            color: var(--primary-blue);
-            text-decoration: none;
-            font-weight: 600;
-        }
-
-        .contact-method a:hover {
-            text-decoration: underline;
-        }
-
-        .contact-form {
-            background: linear-gradient(135deg, rgba(0, 102, 204, 0.05), rgba(0, 188, 212, 0.05));
-            padding: 40px;
-            border-radius: 12px;
-            border: 2px solid var(--primary-turquoise);
-        }
-
-        .contact-form h3 {
-            color: var(--dark-blue);
-            margin-bottom: 25px;
-            font-size: 24px;
-        }
-
-        .form-group {
-            margin-bottom: 20px;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 8px;
-            color: var(--dark-blue);
-            font-weight: 600;
-            font-size: 14px;
-        }
-
-        .form-group input,
-        .form-group textarea {
-            width: 100%;
-            padding: 12px;
-            border: 2px solid #ddd;
-            border-radius: 8px;
-            font-family: inherit;
-            font-size: 14px;
-            transition: border-color 0.3s;
-        }
-
-        .form-group input:focus,
-        .form-group textarea:focus {
-            outline: none;
-            border-color: var(--primary-turquoise);
-            background: #fafbfc;
-        }
-
-        .form-group textarea {
-            resize: vertical;
-            min-height: 100px;
-        }
-
-        .submit-btn {
-            width: 100%;
-            background: linear-gradient(135deg, var(--primary-turquoise), var(--primary-blue));
-            color: var(--white);
-            padding: 15px;
-            border: none;
-            border-radius: 8px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s;
-            font-size: 16px;
-        }
-
-        .submit-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(0, 102, 204, 0.3);
-        }
-
-        /* FOOTER */
-        footer {
-            background: var(--dark-blue);
-            color: var(--white);
-            padding: 40px 20px;
-            text-align: center;
-        }
-
-        footer p {
-            opacity: 0.9;
-            font-size: 14px;
-        }
-
-        footer .footer-logo {
-            display: inline-flex;
-            background: var(--white);
-            padding: 12px 20px;
-            border-radius: 14px;
-            margin-bottom: 20px;
-        }
-
-        footer .footer-logo img {
-            height: 60px;
-            width: auto;
-            display: block;
-        }
-
-        /* RESPONSIVE */
-        @media (max-width: 768px) {
-            nav ul {
-                gap: 15px;
-                font-size: 12px;
-            }
-
-            .hero h1 {
-                font-size: 36px;
-            }
-
-            .hero .tagline {
-                font-size: 18px;
-            }
-
-            .hero-logo-area img {
-                height: 110px;
-            }
-
-            nav .logo img {
-                height: 36px;
-            }
-
-            .about .container,
-            .contact .container {
-                grid-template-columns: 1fr;
-                gap: 40px;
-            }
-
-            .hero-buttons {
-                flex-direction: column;
-            }
-
-            .btn-primary, .btn-secondary {
-                width: 100%;
-            }
-
-            .about-image {
-                height: 300px;
-            }
-
-            .section-header h2,
-            .about-content h2,
-            .contact-content h2 {
-                font-size: 32px;
-            }
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>OPUS EDUCATIVO · Tutoría para niños en Sullana</title>
+  <meta name="description" content="Tutoría personalizada en comprensión lectora y matemáticas para niños de inicial y primaria en Sullana, Piura. Evaluación diagnóstica gratis.">
+  <link rel="canonical" href="https://opus-educativo-sullana.netlify.app/">
+  <meta name="theme-color" content="#fbf8f4">
+  <meta name="color-scheme" content="light">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_PE">
+  <meta property="og:site_name" content="OPUS EDUCATIVO">
+  <meta property="og:title" content="OPUS EDUCATIVO · Tutoría para niños en Sullana">
+  <meta property="og:description" content="Comprensión lectora y matemáticas para niños de inicial y primaria. Evaluación diagnóstica gratis. Sullana, Piura.">
+  <meta property="og:url" content="https://opus-educativo-sullana.netlify.app/">
+  <meta property="og:image" content="https://opus-educativo-sullana.netlify.app/assets/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Logo de OPUS EDUCATIVO: tutoría personalizada de calidad para niños">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="favicon-48.png" type="image/png" sizes="48x48">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+
+  <link rel="preload" href="assets/fonts/fredoka-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/estilos.css?v=31948a909b">
+  <script src="js/tema.js?v=d37839871c"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationalOrganization",
+    "name": "OPUS EDUCATIVO",
+    "url": "https://opus-educativo-sullana.netlify.app/",
+    "logo": "https://opus-educativo-sullana.netlify.app/assets/img/icon-512.png",
+    "image": "https://opus-educativo-sullana.netlify.app/assets/img/og.jpg",
+    "description": "Tutoría personalizada en comprensión lectora y matemáticas para niños de inicial y primaria en Sullana, Piura.",
+    "telephone": "+51968680665",
+    "email": "dinaalessia2023@gmail.com",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Urbanización Popular Villa la Paz",
+      "addressLocality": "Sullana",
+      "addressRegion": "Piura",
+      "addressCountry": "PE"
+    },
+    "areaServed": "Sullana, Piura, Perú",
+    "openingHoursSpecification": {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      "opens": "15:00",
+      "closes": "18:00"
+    },
+    "founder": {
+      "@type": "Person",
+      "name": "Dina Micaela Zapata Tume",
+      "jobTitle": "Docente de Educación Primaria · Magíster en Psicología Educativa"
+    }
+  }
+  </script>
 </head>
 <body>
-    <!-- NAVEGACIÓN -->
-    <nav>
-        <div class="container">
-            <a href="#" class="logo"><img src="logo-compact.png" alt="OPUS EDUCATIVO"></a>
-            <ul>
-                <li><a href="#inicio">Inicio</a></li>
-                <li><a href="#sobre">Sobre Mí</a></li>
-                <li><a href="#servicios">Servicios</a></li>
-                <li><a href="#contacto">Contacto</a></li>
-                <li><a href="https://wa.me/51968680665?text=Hola%20OPUS%20EDUCATIVO" class="cta-button" target="_blank">WhatsApp</a></li>
-            </ul>
-        </div>
-    </nav>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <div class="progreso" aria-hidden="true"></div>
 
-    <!-- HERO SECTION -->
-    <section id="inicio" class="hero">
-        <div class="container">
-            <div class="hero-logo-area"><img src="logo-full.png" alt="OPUS EDUCATIVO - Tutoría personalizada de calidad para niños"></div>
-            <h1>Tutoría Personalizada de Calidad para Niños</h1>
-            <p class="tagline">OPUS EDUCATIVO</p>
-            <p>Especializada en comprensión lectora y matemáticas.<br>Porque cada niño merece una educación de excelencia.</p>
-            <div class="hero-buttons">
-                <a href="https://wa.me/51968680665?text=Hola%20OPUS%20EDUCATIVO.%20Me%20interesa%20conocer%20más%20sobre%20sus%20servicios" class="btn-primary" target="_blank">📱 Contactar por WhatsApp</a>
-                <a href="#contacto" class="btn-secondary">Más Información</a>
-            </div>
-            <div style="font-size: 14px; color: var(--text-light);">
-                📍 Sullana, Piura | ⏰ 3:00 p.m. - 6:00 p.m.
-            </div>
+  <!-- ================= NAVEGACIÓN ================= -->
+  <header class="nav">
+    <div class="contenedor nav-interior">
+      <a class="marca" href="#inicio" aria-label="OPUS EDUCATIVO, ir al inicio">
+        <img src="assets/img/logo-horizontal.webp" width="322" height="100" alt="OPUS EDUCATIVO">
+      </a>
+      <nav aria-label="Principal">
+        <ul class="nav-enlaces">
+          <li><a href="#sobre">Sobre mí</a></li>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#preguntas">Preguntas</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+      <div class="nav-acciones">
+        <button class="boton-icono" type="button" data-alternar-movimiento aria-pressed="false" aria-label="Pausar animaciones">
+          <svg class="ico-pausa" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5v14M15 5v14"/></svg>
+          <svg class="ico-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z"/></svg>
+        </button>
+        <a class="btn btn-primario btn-chico nav-cta" href="https://wa.me/51968680665?text=Hola%20OPUS%20EDUCATIVO%2C%20quisiera%20agendar%20la%20evaluaci%C3%B3n%20diagn%C3%B3stica%20gratuita%20para%20mi%20hijo%2Fa." rel="noopener noreferrer" target="_blank">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-wa"></use></svg>Evaluación gratis
+        </a>
+        <button class="boton-icono menu-boton" type="button" data-menu-boton aria-expanded="false" aria-controls="menu-movil" aria-label="Abrir menú">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div class="menu-movil" id="menu-movil" data-menu>
+    <ul>
+      <li><a href="#sobre">Sobre mí</a></li>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#preguntas">Preguntas</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <a class="btn btn-primario btn-bloque" href="https://wa.me/51968680665?text=Hola%20OPUS%20EDUCATIVO%2C%20quisiera%20agendar%20la%20evaluaci%C3%B3n%20diagn%C3%B3stica%20gratuita%20para%20mi%20hijo%2Fa." rel="noopener noreferrer" target="_blank">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-wa"></use></svg>Agendar evaluación gratis
+    </a>
+  </div>
+
+  <main id="contenido">
+    <!-- ================= PORTADA ================= -->
+    <section class="heroe" id="inicio" aria-labelledby="titulo-hero">
+      <div class="aurora" aria-hidden="true"><span class="a1"></span><span class="a2"></span><span class="a3"></span></div>
+      <div class="contenedor heroe-rejilla">
+        <div class="heroe-visual">
+          <canvas id="constelacion" aria-hidden="true"></canvas>
+          <div class="heroe-logo">
+            <img src="assets/img/logo-completo.webp" srcset="assets/img/logo-completo-240.webp 240w, assets/img/logo-completo.webp 480w" sizes="(min-width: 900px) 300px, 170px" width="480" height="602" alt="OPUS EDUCATIVO, tutoría personalizada de calidad para niños" fetchpriority="high">
+          </div>
         </div>
+        <div class="heroe-texto">
+          <p class="pildora"><span class="punto" aria-hidden="true"></span>Sullana · Inicial y primaria · Presencial</p>
+          <h1 class="titulo-hero" id="titulo-hero">Tutoría Personalizada <span class="resalte">de Calidad</span> para Niños</h1>
+          <p class="entradilla">Especializada en comprensión lectora y matemáticas. Porque cada niño merece una educación de excelencia.</p>
+          <div class="acciones">
+            <a class="btn btn-primario btn-grande" href="https://wa.me/51968680665?text=Hola%20OPUS%20EDUCATIVO%2C%20quisiera%20agendar%20la%20evaluaci%C3%B3n%20diagn%C3%B3stica%20gratuita%20para%20mi%20hijo%2Fa." rel="noopener noreferrer" target="_blank" data-magnetico="0.18">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-wa"></use></svg>Agenda la evaluación diagnóstica gratis
+            </a>
+            <a class="btn btn-cristal" href="#sobre">Conoce a la docente</a>
+          </div>
+          <ul class="datos-rapidos">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-pin"></use></svg>Sullana, Piura</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-reloj"></use></svg>3:00 p. m. – 6:00 p. m., lunes a domingo</li>
+          </ul>
+        </div>
+      </div>
     </section>
 
-    <!-- SOBRE MÍ -->
-    <section id="sobre" class="about">
-        <div class="container">
-            <div class="about-content">
-                <h2>Sobre <span class="highlight">OPUS EDUCATIVO</span></h2>
-                <p>¡Hola! Soy <strong>Dina Micaela Zapata Tume</strong>, docente con más de 20 años dedicados a la educación de niños en inicial y primaria. Me encanta acompañar a cada estudiante en su propio ritmo, celebrando sus avances y ayudándolo a superar lo que le cuesta trabajo.</p>
-                <p>Mi compromiso es ofrecer <strong>tutoría personalizada de calidad</strong>, adaptando cada sesión a las necesidades específicas de cada estudiante. No se trata solo de calificaciones, sino de construir una relación de confianza donde el niño sienta seguridad para aprender.</p>
-
-                <div class="credentials">
-                    <div class="credential-item">
-                        <strong>🎓 Formación Profesional</strong>
-                        Licenciada en Educación Primaria por la Universidad Nacional de Piura
-                    </div>
-                    <div class="credential-item">
-                        <strong>📚 Postgrado</strong>
-                        Magister en Psicología Educativa
-                    </div>
-                    <div class="credential-item">
-                        <strong>🏆 Especialidad</strong>
-                        Comprensión Lectora y Metodología Educativa
-                    </div>
-                    <div class="credential-item">
-                        <strong>⏱️ Experiencia</strong>
-                        20 años como Docente Nombrada
-                    </div>
-                </div>
-            </div>
-            <div class="about-image">
-                <img src="docente.jpg" alt="Dina Micaela Zapata Tume, docente de OPUS EDUCATIVO">
-            </div>
+    <!-- ================= OFERTA: EVALUACIÓN GRATIS ================= -->
+    <section class="oferta" aria-labelledby="titulo-oferta">
+      <div class="contenedor">
+        <div class="oferta-tarjeta cristal revelar">
+          <div class="oferta-sello" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false"><use href="#i-estrella"></use></svg>
+          </div>
+          <div class="oferta-texto">
+            <p class="kicker">Primer paso, sin costo</p>
+            <h2 id="titulo-oferta">Evaluación diagnóstica gratis</h2>
+            <p>Antes de empezar, conozco a tu hijo o hija: cómo lee, cómo comprende y cómo resuelve. Así sabemos juntos por dónde empezar. Consulta precios y horarios por WhatsApp.</p>
+          </div>
+          <a class="btn btn-primario" href="https://wa.me/51968680665?text=Hola%20OPUS%20EDUCATIVO%2C%20quisiera%20agendar%20la%20evaluaci%C3%B3n%20diagn%C3%B3stica%20gratuita%20para%20mi%20hijo%2Fa." rel="noopener noreferrer" target="_blank">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-wa"></use></svg>Quiero agendarla
+          </a>
         </div>
+      </div>
     </section>
 
-    <!-- SERVICIOS -->
-    <section id="servicios" class="services">
-        <div class="container">
-            <div class="section-header">
-                <h2>Servicios Especializados</h2>
-                <p>Cada niño es diferente. Por eso ofrezco programas personalizados según sus necesidades académicas, sin importar la edad.</p>
-            </div>
-
-            <div class="services-grid">
-                <div class="service-card">
-                    <div class="service-icon">📖</div>
-                    <h3>Comprensión Lectora</h3>
-                    <p><strong>Inicial y Primaria</strong><br>Desde el desarrollo del lenguaje y las primeras lecturas hasta fortalecer la comprensión en niños más grandes, con un enfoque adaptado al nivel de cada uno.</p>
-                </div>
-
-                <div class="service-card">
-                    <div class="service-icon">🔢</div>
-                    <h3>Matemáticas</h3>
-                    <p><strong>Primaria</strong><br>Refuerzo en operaciones básicas, problemas matemáticos y conceptos de manera didáctica.</p>
-                </div>
-
-                <div class="service-card">
-                    <div class="service-icon">✏️</div>
-                    <h3>Apoyo con Tareas</h3>
-                    <p>Orientación en la realización de tareas escolares, clarificación de conceptos y técnicas de estudio efectivas.</p>
-                </div>
-
-                <div class="service-card">
-                    <div class="service-icon">⭐</div>
-                    <h3>Nivelación Académica</h3>
-                    <p>Programa intensivo para niños con dificultades académicas, con seguimiento y reporte de progreso.</p>
-                </div>
-            </div>
+    <!-- ================= SOBRE MÍ ================= -->
+    <section class="seccion" id="sobre" aria-labelledby="titulo-sobre">
+      <div class="contenedor sobre">
+        <figure class="sobre-foto revelar">
+          <div class="foto-marco">
+            <img src="assets/img/retrato-docente-700.webp" srcset="assets/img/retrato-docente-400.webp 400w, assets/img/retrato-docente-700.webp 700w" sizes="(min-width: 900px) 420px, 88vw" width="700" height="875" alt="Dina Micaela Zapata Tume, docente de OPUS EDUCATIVO, sonriendo con el polo del logo" loading="lazy" decoding="async">
+          </div>
+          <figcaption class="foto-etiqueta cristal">
+            <strong>Dina Micaela Zapata Tume</strong>
+            <span>Docente Nombrada · 20 años de experiencia</span>
+          </figcaption>
+        </figure>
+        <div class="sobre-texto">
+          <p class="kicker revelar">Sobre mí</p>
+          <h2 class="titulo-seccion revelar" id="titulo-sobre">Acompaño a cada niño <span class="resalte">a su propio ritmo</span></h2>
+          <p class="revelar">¡Hola! Soy <strong>Dina Micaela Zapata Tume</strong>, docente con 20 años dedicados a la educación de niños en inicial y primaria. Me encanta acompañar a cada estudiante en su propio ritmo, celebrando sus avances y ayudándolo a superar lo que le cuesta trabajo.</p>
+          <p class="revelar">Mi compromiso es ofrecer <strong>tutoría personalizada de calidad</strong>, adaptando cada sesión a las necesidades específicas de cada estudiante. No se trata solo de calificaciones, sino de construir una relación de confianza donde el niño sienta seguridad para aprender.</p>
+          <ul class="credenciales">
+            <li class="credencial cristal revelar" data-escalonar>
+              <span class="cred-icono c-coral"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-birrete"></use></svg></span>
+              <div><strong>Formación profesional</strong>Licenciada en Educación Primaria por la Universidad Nacional de Piura</div>
+            </li>
+            <li class="credencial cristal revelar" data-escalonar>
+              <span class="cred-icono c-azul"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-libros"></use></svg></span>
+              <div><strong>Posgrado</strong>Magíster en Psicología Educativa</div>
+            </li>
+            <li class="credencial cristal revelar" data-escalonar>
+              <span class="cred-icono c-naranja"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-medalla"></use></svg></span>
+              <div><strong>Especialidad</strong>Comprensión Lectora y Metodología Educativa</div>
+            </li>
+            <li class="credencial cristal revelar" data-escalonar>
+              <span class="cred-icono c-turquesa"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-reloj"></use></svg></span>
+              <div><strong>Experiencia</strong>20 años como Docente Nombrada</div>
+            </li>
+          </ul>
         </div>
+      </div>
     </section>
 
-    <!-- ESTADÍSTICAS -->
-    <section class="stats">
-        <div class="container">
-            <div class="stats-grid">
-                <div class="stat">
-                    <div class="stat">20+</div>
-                    <div class="stat-label">Años de Experiencia</div>
-                </div>
-                <div class="stat">
-                    <div class="stat">100+</div>
-                    <div class="stat-label">Niños Atendidos</div>
-                </div>
-                <div class="stat">
-                    <div class="stat">95%</div>
-                    <div class="stat-label">Satisfacción de Padres</div>
-                </div>
-                <div class="stat">
-                    <div class="stat">🏆</div>
-                    <div class="stat-label">Calidad Garantizada</div>
-                </div>
-            </div>
-        </div>
+    <!-- ================= CIFRAS (las de la web anterior, aprobadas) ================= -->
+    <section class="cifras" aria-label="OPUS EDUCATIVO en cifras">
+      <div class="contenedor">
+        <ul class="cifras-lista">
+          <li class="cifra revelar" data-escalonar><strong><span data-contador="20">20</span></strong><span>Años de experiencia</span></li>
+          <li class="cifra revelar" data-escalonar><strong><span data-contador="100">100</span>+</strong><span>Niños atendidos</span></li>
+          <li class="cifra revelar" data-escalonar><strong class="cifra-icono"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-trofeo"></use></svg></strong><span>Calidad garantizada</span></li>
+        </ul>
+      </div>
     </section>
 
-    <!-- TESTIMONIOS -->
-    <section id="testimonios" class="testimonials">
-        <div class="container">
-            <div class="section-header">
-                <h2>Lo que Dicen los Padres</h2>
-                <p>Palabras de confianza de familias que han visto mejorar a sus hijos.</p>
-            </div>
-
-            <div class="testimonials-grid">
-                <div class="testimonial-card">
-                    <div class="stars">⭐⭐⭐⭐⭐</div>
-                    <p class="testimonial-text">"Mi hijo era muy tímido para leer en voz alta y ahora lo hace con seguridad. La maestra es muy paciente y sabe cómo motivar a los niños. ¡Muy recomendado!"</p>
-                    <p class="testimonial-author">— Madre de familia, Inicial</p>
-                </div>
-
-                <div class="testimonial-card">
-                    <div class="stars">⭐⭐⭐⭐⭐</div>
-                    <p class="testimonial-text">"Mi hijo le tenía miedo a las matemáticas y hoy las resuelve con confianza, incluso disfruta de los ejercicios. La atención personalizada hace toda la diferencia."</p>
-                    <p class="testimonial-author">— Padre de familia, Primaria</p>
-                </div>
-
-                <div class="testimonial-card">
-                    <div class="stars">⭐⭐⭐⭐⭐</div>
-                    <p class="testimonial-text">"No solo enseña, educa. Mi hija ganó confianza en sí misma. Excelente profesional con verdadera vocación."</p>
-                    <p class="testimonial-author">— Madre de familia, Primaria</p>
-                </div>
-            </div>
+    <!-- ================= SERVICIOS ================= -->
+    <section class="seccion" id="servicios" aria-labelledby="titulo-servicios">
+      <div class="contenedor">
+        <div class="cabecera-seccion">
+          <p class="kicker revelar">Servicios especializados</p>
+          <h2 class="titulo-seccion revelar" id="titulo-servicios">Cada niño es diferente. <span class="resalte">Su plan también.</span></h2>
+          <p class="entradilla revelar">Por eso ofrezco programas personalizados según sus necesidades académicas, sin importar la edad.</p>
         </div>
+        <div class="bento">
+          <article class="tarjeta t-estrella cristal revelar" data-escalonar data-inclinar="4">
+            <div class="tarjeta-icono c-coral"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-libro"></use></svg></div>
+            <span class="etiqueta">Inicial y primaria</span>
+            <h3>Comprensión lectora</h3>
+            <p>Desde el desarrollo del lenguaje y las primeras lecturas hasta fortalecer la comprensión en niños más grandes, con un enfoque adaptado al nivel de cada uno.</p>
+            <p class="nota-especialidad"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-estrella"></use></svg>Especialidad de la docente</p>
+          </article>
+          <article class="tarjeta cristal revelar" data-escalonar data-inclinar="4">
+            <div class="tarjeta-icono c-azul"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-mate"></use></svg></div>
+            <span class="etiqueta">Primaria</span>
+            <h3>Matemáticas</h3>
+            <p>Refuerzo en operaciones básicas, problemas matemáticos y conceptos de manera didáctica.</p>
+          </article>
+          <article class="tarjeta cristal revelar" data-escalonar data-inclinar="4">
+            <div class="tarjeta-icono c-naranja"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-lapiz"></use></svg></div>
+            <h3>Apoyo con tareas</h3>
+            <p>Orientación en la realización de tareas escolares, clarificación de conceptos y técnicas de estudio efectivas.</p>
+          </article>
+          <article class="tarjeta cristal revelar" data-escalonar data-inclinar="4">
+            <div class="tarjeta-icono c-turquesa"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-subida"></use></svg></div>
+            <h3>Nivelación académica</h3>
+            <p>Programa intensivo para niños con dificultades académicas, con seguimiento y reporte de progreso.</p>
+          </article>
+          <div class="tarjeta t-modalidad revelar" data-escalonar>
+            <div>
+              <h3>Clases presenciales en Sullana</h3>
+              <p>Urbanización Popular Villa la Paz · de 3:00 p. m. a 6:00 p. m., de lunes a domingo. La modalidad virtual es solo por excepción.</p>
+            </div>
+            <a class="btn btn-claro" href="https://wa.me/51968680665?text=Hola%20OPUS%20EDUCATIVO%2C%20quisiera%20consultar%20precios%20y%20horarios." rel="noopener noreferrer" target="_blank">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-wa"></use></svg>Consulta precios y horarios
+            </a>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- CONTACTO -->
-    <section id="contacto" class="contact">
-        <div class="container">
-            <div class="contact-content">
-                <h2>¿Listo para Comenzar?</h2>
-                <p>Contacta conmigo para conocer más sobre cómo puedo ayudar a tu hijo/a a alcanzar su máximo potencial académico.</p>
-
-                <div class="contact-methods">
-                    <div class="contact-method">
-                        <div class="contact-method-icon">📱</div>
-                        <div>
-                            <strong>WhatsApp</strong>
-                            <a href="https://wa.me/51968680665" target="_blank">+51 968 680 665</a>
-                            <p style="font-size: 13px; color: var(--text-light); margin-top: 5px;">Respuesta rápida</p>
-                        </div>
-                    </div>
-
-                    <div class="contact-method">
-                        <div class="contact-method-icon">☎️</div>
-                        <div>
-                            <strong>Teléfono</strong>
-                            <a href="tel:+51968680665">+51 968 680 665</a>
-                            <p style="font-size: 13px; color: var(--text-light); margin-top: 5px;">De lunes a domingo</p>
-                        </div>
-                    </div>
-
-                    <div class="contact-method">
-                        <div class="contact-method-icon">✉️</div>
-                        <div>
-                            <strong>Correo Electrónico</strong>
-                            <a href="mailto:dinaalessia2023@gmail.com">dinaalessia2023@gmail.com</a>
-                            <p style="font-size: 13px; color: var(--text-light); margin-top: 5px;">Te respondemos pronto</p>
-                        </div>
-                    </div>
-
-                    <div class="contact-method">
-                        <div class="contact-method-icon">📍</div>
-                        <div>
-                            <strong>Ubicación</strong>
-                            Urbanización Popular Villa la Paz, Sullana, Piura
-                            <p style="font-size: 13px; color: var(--text-light); margin-top: 5px;">Local accesible</p>
-                        </div>
-                    </div>
-
-                    <div class="contact-method">
-                        <div class="contact-method-icon">⏰</div>
-                        <div>
-                            <strong>Horario de Atención</strong>
-                            3:00 p.m. - 6:00 p.m.
-                            <p style="font-size: 13px; color: var(--text-light); margin-top: 5px;">Lunes a domingos</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="contact-form">
-                <h3>Envía tu Consulta</h3>
-                <form id="contactForm">
-                    <div class="form-group">
-                        <label for="nombre">Nombre Completo</label>
-                        <input type="text" id="nombre" name="nombre" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="nivel">Nivel del Niño</label>
-                        <select id="nivel" name="nivel" required style="width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 8px; font-family: inherit;">
-                            <option value="">Selecciona un nivel</option>
-                            <option value="inicial">Inicial (3-5 años)</option>
-                            <option value="primaria">Primaria (6-12 años)</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="mensaje">Cuéntame sobre tu hijo/a</label>
-                        <textarea id="mensaje" name="mensaje" required></textarea>
-                    </div>
-
-                    <button type="submit" class="submit-btn">Enviar Consulta</button>
-                </form>
-            </div>
+    <!-- ================= CÓMO EMPEZAMOS ================= -->
+    <section class="seccion seccion-suave" id="como-empezar" aria-labelledby="titulo-pasos">
+      <div class="contenedor">
+        <div class="cabecera-seccion">
+          <p class="kicker revelar">Cómo empezamos</p>
+          <h2 class="titulo-seccion revelar" id="titulo-pasos">Tres pasos <span class="resalte">sencillos</span></h2>
         </div>
+        <ol class="pasos">
+          <li class="paso cristal revelar" data-escalonar>
+            <span class="paso-num" aria-hidden="true">1</span>
+            <h3>Escríbeme por WhatsApp</h3>
+            <p>Cuéntame el nombre de tu hijo o hija, su grado y qué te preocupa.</p>
+          </li>
+          <li class="paso cristal revelar" data-escalonar>
+            <span class="paso-num" aria-hidden="true">2</span>
+            <h3>Evaluación diagnóstica gratis</h3>
+            <p>Vemos juntos cómo lee, comprende y resuelve, para saber por dónde empezar.</p>
+          </li>
+          <li class="paso cristal revelar" data-escalonar>
+            <span class="paso-num" aria-hidden="true">3</span>
+            <h3>Tutoría a su ritmo</h3>
+            <p>Sesiones personalizadas, celebrando cada avance y reforzando lo que le cuesta.</p>
+          </li>
+        </ol>
+      </div>
     </section>
 
-    <!-- FOOTER -->
-    <footer>
-        <div class="container">
-            <div class="footer-logo"><img src="logo-compact.png" alt="OPUS EDUCATIVO"></div>
-            <p>&copy; 2026 OPUS EDUCATIVO. Tutoría Personalizada de Calidad para Niños.</p>
-            <p style="font-size: 12px; margin-top: 10px; opacity: 0.7;">Sullana, Piura, Perú | +51 968 680 665</p>
+    <!-- ================= PREGUNTAS FRECUENTES ================= -->
+    <section class="seccion seccion-suave" id="preguntas" aria-labelledby="titulo-preguntas">
+      <div class="contenedor preguntas">
+        <div class="cabecera-seccion cabecera-izq">
+          <p class="kicker revelar">Preguntas frecuentes</p>
+          <h2 class="titulo-seccion revelar" id="titulo-preguntas">Lo que suelen <span class="resalte">preguntarme</span></h2>
+          <p class="entradilla revelar">¿Tienes otra duda? Escríbeme por WhatsApp al <a href="https://wa.me/51968680665?text=Hola%20OPUS%20EDUCATIVO%2C%20tengo%20una%20consulta." rel="noopener noreferrer" target="_blank">+51 968 680 665</a>.</p>
         </div>
-    </footer>
+        <div class="faq revelar">
+          <details>
+            <summary>¿Cuánto cuesta la tutoría?</summary>
+            <div><p>Consulta precios y horarios por WhatsApp. La evaluación diagnóstica es gratis.</p></div>
+          </details>
+          <details>
+            <summary>¿Para qué edades es?</summary>
+            <div><p>Para niños de inicial y primaria. En comprensión lectora no hay un límite rígido de edad: adapto el trabajo al nivel de cada niño. Matemáticas es para primaria.</p></div>
+          </details>
+          <details>
+            <summary>¿Las clases son presenciales o virtuales?</summary>
+            <div><p>Son presenciales, en la Urbanización Popular Villa la Paz, Sullana. La modalidad virtual es solo por excepción.</p></div>
+          </details>
+          <details>
+            <summary>¿Qué días y en qué horario atienden?</summary>
+            <div><p>De lunes a domingo, de 3:00 p. m. a 6:00 p. m.</p></div>
+          </details>
+          <details>
+            <summary>¿Cómo agendo la evaluación diagnóstica gratis?</summary>
+            <div><p>Escríbeme por WhatsApp o usa el formulario de contacto: se abrirá tu WhatsApp con el mensaje listo para enviar.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
 
-    <script>
-        // Formulario de contacto
-        document.getElementById('contactForm').addEventListener('submit', function(e) {
-            e.preventDefault();
+    <!-- ================= CONTACTO ================= -->
+    <section class="seccion" id="contacto" aria-labelledby="titulo-contacto">
+      <div class="contenedor">
+        <div class="cabecera-seccion">
+          <p class="kicker revelar">Contacto</p>
+          <h2 class="titulo-seccion revelar" id="titulo-contacto">¿Listo para <span class="resalte">comenzar?</span></h2>
+          <p class="entradilla revelar">Contacta conmigo para conocer más sobre cómo puedo ayudar a tu hijo/a a alcanzar su máximo potencial académico.</p>
+        </div>
+        <div class="contacto">
+          <ul class="datos revelar">
+            <li class="dato cristal">
+              <span class="dato-icono c-turquesa"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-wa"></use></svg></span>
+              <div><small>WhatsApp · respuesta rápida</small><a href="https://wa.me/51968680665?text=Hola%20OPUS%20EDUCATIVO.%20Me%20interesa%20conocer%20m%C3%A1s%20sobre%20sus%20servicios." rel="noopener noreferrer" target="_blank">+51 968 680 665</a></div>
+            </li>
+            <li class="dato cristal">
+              <span class="dato-icono c-azul"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-tel"></use></svg></span>
+              <div><small>Teléfono · de lunes a domingo</small><a href="tel:+51968680665">+51 968 680 665</a></div>
+            </li>
+            <li class="dato cristal">
+              <span class="dato-icono c-coral"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-correo"></use></svg></span>
+              <div><small>Correo electrónico</small><a class="correo" href="mailto:dinaalessia2023@gmail.com">dinaalessia2023@gmail.com</a></div>
+            </li>
+            <li class="dato cristal">
+              <span class="dato-icono c-naranja"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-pin"></use></svg></span>
+              <div><small>Ubicación · clases presenciales</small>Urbanización Popular Villa la Paz, Sullana, Piura
+                <a class="enlace-flecha" href="https://www.google.com/maps/search/?api=1&amp;query=Urbanizaci%C3%B3n%20Popular%20Villa%20la%20Paz%2C%20Sullana%2C%20Piura" rel="noopener noreferrer" target="_blank">Cómo llegar</a></div>
+            </li>
+            <li class="dato cristal">
+              <span class="dato-icono c-amarillo"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-reloj"></use></svg></span>
+              <div><small>Horario de atención</small>3:00 p. m. – 6:00 p. m., lunes a domingo</div>
+            </li>
+          </ul>
 
-            const nombre = document.getElementById('nombre').value;
-            const nivel = document.getElementById('nivel').value;
-            const mensaje = document.getElementById('mensaje').value;
+          <!-- Formulario sin servidor: arma el mensaje y abre WhatsApp con un enlace (no guarda datos en la web) -->
+          <form class="formulario cristal revelar" id="form-whatsapp" method="post" action="#contacto" novalidate data-whatsapp="51968680665">
+            <h3>Envía tu consulta</h3>
+            <p class="form-intro">Se abrirá tu WhatsApp con el mensaje listo. Tú decides si lo envías.</p>
+            <div class="campo">
+              <label for="nombre">Tu nombre</label>
+              <input id="nombre" name="nombre" type="text" autocomplete="name" required minlength="2" maxlength="80" aria-describedby="error-nombre">
+              <p class="error-campo" id="error-nombre" aria-live="polite"></p>
+            </div>
+            <div class="campo">
+              <label for="nivel">Nivel del niño o niña</label>
+              <select id="nivel" name="nivel" required aria-describedby="error-nivel">
+                <option value="">Selecciona un nivel</option>
+                <option value="inicial">Inicial</option>
+                <option value="primaria">Primaria</option>
+                <option value="otro">Otro / no estoy seguro</option>
+              </select>
+              <p class="error-campo" id="error-nivel" aria-live="polite"></p>
+            </div>
+            <div class="campo">
+              <label for="mensaje">Cuéntame sobre tu hijo/a <span class="opcional">(opcional)</span></label>
+              <textarea id="mensaje" name="mensaje" maxlength="600" rows="4"></textarea>
+            </div>
+            <label class="casilla"><input type="checkbox" name="evaluacion" id="evaluacion" checked>
+              <span>Quiero agendar la evaluación diagnóstica gratis</span></label>
+            <p class="estado-formulario" data-estado role="status" aria-live="polite"></p>
+            <a class="btn btn-primario btn-bloque" id="enviar-whatsapp" href="https://wa.me/51968680665?text=Hola%20OPUS%20EDUCATIVO%2C%20quisiera%20agendar%20la%20evaluaci%C3%B3n%20diagn%C3%B3stica%20gratuita%20para%20mi%20hijo%2Fa." rel="noopener noreferrer" target="_blank">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-wa"></use></svg>Enviar consulta por WhatsApp
+            </a>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
 
-            const whatsappMsg = `Hola OPUS EDUCATIVO, soy ${nombre}. Mi hijo está en ${nivel}. ${mensaje}`;
-            const whatsappURL = `https://wa.me/51968680665?text=${encodeURIComponent(whatsappMsg)}`;
+  <!-- ================= PIE ================= -->
+  <footer class="pie">
+    <div class="contenedor">
+      <div class="pie-cuadricula">
+        <div class="pie-marca">
+          <a class="pie-logo" href="#inicio" aria-label="OPUS EDUCATIVO, volver al inicio">
+            <img src="assets/img/logo-horizontal.webp" width="322" height="100" alt="OPUS EDUCATIVO" loading="lazy" decoding="async">
+          </a>
+          <p>Tutoría Personalizada de Calidad para Niños.</p>
+        </div>
+        <div>
+          <h2>Navegación</h2>
+          <ul>
+            <li><a href="#sobre">Sobre mí</a></li>
+            <li><a href="#servicios">Servicios</a></li>
+            <li><a href="#preguntas">Preguntas</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Contacto</h2>
+          <ul>
+            <li><a href="https://wa.me/51968680665?text=Hola%20OPUS%20EDUCATIVO%2C%20tengo%20una%20consulta." rel="noopener noreferrer" target="_blank">WhatsApp +51 968 680 665</a></li>
+            <li><a href="mailto:dinaalessia2023@gmail.com">dinaalessia2023@gmail.com</a></li>
+            <li><a href="privacidad.html">Política de privacidad</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pie-final"><span>© 2026 OPUS EDUCATIVO. Tutoría Personalizada de Calidad para Niños.</span><span>Sullana, Piura, Perú | +51 968 680 665</span></div>
+    </div>
+  </footer>
 
-            const link = document.createElement('a');
-            link.href = whatsappURL;
-            link.target = '_blank';
-            link.rel = 'noopener';
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
+  <!-- Botón flotante de WhatsApp (solo móvil) -->
+  <aside class="contacto-rapido" aria-label="Contacto rápido">
+  <a class="wa-flotante" href="https://wa.me/51968680665?text=Hola%20OPUS%20EDUCATIVO%2C%20quisiera%20agendar%20la%20evaluaci%C3%B3n%20diagn%C3%B3stica%20gratuita%20para%20mi%20hijo%2Fa." rel="noopener noreferrer" target="_blank" aria-label="Escribir por WhatsApp para agendar la evaluación gratis">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-wa"></use></svg><span>Evaluación gratis</span>
+  </a>
+  </aside>
 
-            this.reset();
-        });
-    </script>
+  <!-- Iconos SVG reutilizables -->
+  <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-wa" viewBox="0 0 24 24"><path d="M20.5 11.8a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.3-4.3A8.5 8.5 0 1 1 20.5 11.8z"/><path d="M9 8.6c.2-.5.5-.5.8-.5h.5c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .4-.1.6l-.5.6c-.1.1-.2.3 0 .5.4.8 1.5 2 2.8 2.5.2.1.4.1.5-.1l.6-.7c.2-.2.4-.2.6-.1l1.5.7c.2.1.4.2.4.4 0 .5-.2 1.2-.8 1.5-.6.4-1.6.5-3.2-.2-1.9-.8-3.4-2.6-3.9-3.5-.5-.9-.6-2.2.1-3.3z"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+      <symbol id="i-reloj" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+      <symbol id="i-tel" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+      <symbol id="i-correo" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></symbol>
+      <symbol id="i-estrella" viewBox="0 0 24 24"><path d="m12 2.8 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17l-5.6 3 1.1-6.2L3 9.4l6.2-.9z"/></symbol>
+      <symbol id="i-libro" viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 3 5v13c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5z"/><path d="M12 6.5v13"/></symbol>
+      <symbol id="i-libros" viewBox="0 0 24 24"><path d="M4 19V5h4v14M8 19V7h4v12"/><path d="m13 7.5 3.8-1 3.2 12-3.8 1z"/><path d="M3 19.5h18"/></symbol>
+      <symbol id="i-mate" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 7.5h8M8 12.2h3M9.5 10.7v3M13.5 12.2h3M8.4 15.4l2.2 2.2M10.6 15.4l-2.2 2.2M13.5 15.8h3M13.5 17.6h3"/></symbol>
+      <symbol id="i-lapiz" viewBox="0 0 24 24"><path d="m4 20 1-4.5L15.5 5a2.1 2.1 0 0 1 3 3L8 18.5z"/><path d="m13.5 7 3 3"/></symbol>
+      <symbol id="i-subida" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 7-7"/><path d="M14 8h6v6"/></symbol>
+      <symbol id="i-birrete" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/><path d="M22 9v6"/></symbol>
+      <symbol id="i-medalla" viewBox="0 0 24 24"><circle cx="12" cy="14" r="6"/><path d="M8.5 9 6 3h4l2 4 2-4h4l-2.5 6"/><path d="m12 11.5.9 1.8 2 .3-1.4 1.4.3 2-1.8-1-1.8 1 .3-2-1.4-1.4 2-.3z"/></symbol>
+      <symbol id="i-trofeo" viewBox="0 0 24 24"><path d="M8 4h8v6a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 14v4M8.5 21h7M9.5 18h5"/></symbol>
+    </defs>
+  </svg>
+
+  <script defer src="js/constelacion.js?v=17da830fb6"></script>
+  <script defer src="js/principal.js?v=f1c76120dd"></script>
 </body>
 </html>

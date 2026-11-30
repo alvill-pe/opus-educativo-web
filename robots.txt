@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://opus-educativo-sullana.netlify.app/sitemap.xml
